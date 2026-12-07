@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohan Krishna Otikunta</title>
+<meta name="description" content="Mohan Krishna Otikunta, software engineer focused on applied AI: LangGraph agents, the Claude API, RAG and human-in-the-loop automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Press+Start+2P&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal site for hiring managers: confident, precise, quiet
+   IDEA   an agent's run trace: the page reads like a well-instrumented workflow
+   PICTURE a live run of the 9-stage invoice agent, paused at the human approval gate
+   COLOUR white, ink #14110f, ultramarine #1d2bd8 field, cool grey; night #0d0e18
+   TYPE   Spectral 500 display + Inter text, JetBrains Mono for the trace only
+   LAYOUT laptop: name + pitch left, trace panel right on an ultramarine band; phone: name, trace, links */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mut:light-dark(#5b5f6b,#a3a6b8);--line:light-dark(#e3e4e9,#262839);--soft:light-dark(#f4f5f8,#151726);--blue:light-dark(#1d2bd8,#7d87ff);--field:light-dark(#1d2bd8,#161a5c);--ok:light-dark(#0b7a4b,#4fd69a);--wait:light-dark(#b25e00,#ffb35c);--hot:#ff5a36;--sun:#ffe14d;--mint:light-dark(#c9f5dd,#123a2a);--lilac:light-dark(#e4e1ff,#23215a);--peach:light-dark(#ffe1d6,#3d1d14);--lemon:light-dark(#fff4b8,#3a3410);--edge:light-dark(#14110f,#3a3d5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:22px}
+a{color:var(--blue)}
+p{margin:0 0 1em;max-width:66ch}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav .me::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--hot);margin-right:8px}
+nav .me{font-family:"Space Grotesk",sans-serif;font-size:19px;color:var(--ink);text-decoration:none;margin-right:auto}
+nav a.l{color:var(--mut);text-decoration:none;font-size:15px;padding:8px 0}
+nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
+@media(max-width:600px){nav .links{display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="me" href="#top">Mohan Krishna Otikunta</a>
+  <span class="links"><a class="l" href="#work">Work</a>&nbsp;&nbsp;&nbsp;&nbsp;<a class="l" href="#experience">Experience</a>&nbsp;&nbsp;&nbsp;&nbsp;<a class="l" href="#skills">Toolkit</a>&nbsp;&nbsp;&nbsp;&nbsp;<a class="l" href="#interests">Interests</a>&nbsp;&nbsp;&nbsp;&nbsp;<a class="l" href="#contact">Contact</a></span>
+</div></nav>
+
+<style>
+.hero{background:var(--field);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff26 1.2px,transparent 1.2px);background-size:22px 22px;mask-image:linear-gradient(120deg,#000 20%,transparent 75%)}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.9;pointer-events:none}
+.b1{width:340px;height:340px;right:-90px;top:-120px;background:radial-gradient(circle at 35% 35%,#ff8a6b,#ff5a36 60%,transparent 61%);animation:float 9s ease-in-out infinite}
+.b2{width:180px;height:180px;left:38%;bottom:-70px;background:radial-gradient(circle at 35% 35%,#fff59a,#ffe14d 60%,transparent 61%);animation:float 11s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translate(-18px,22px)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hi{display:inline-flex;align-items:center;gap:8px;background:#ffffff1f;border:1px solid #ffffff33;border-radius:99px;padding:6px 14px;font-size:14px;margin-bottom:18px}
+.hi i{width:8px;height:8px;border-radius:50%;background:#4fd69a;box-shadow:0 0 0 4px #4fd69a33}
+.hero h1{font-size:clamp(42px,5.8vw,70px);line-height:1}
+.ttl{display:inline-block;margin-top:14px;background:var(--sun);color:#14110f;font:700 clamp(17px,1.8vw,21px) "Space Grotesk",sans-serif;padding:4px 12px;border-radius:8px;transform:rotate(-1.5deg)}
+.rot{font-size:clamp(19px,2vw,24px);font-weight:500;margin:16px 0 20px;font-family:"Space Grotesk",sans-serif;min-height:2.6em}
+.rot b{color:var(--sun);font-weight:700;border-right:3px solid var(--sun);padding-right:3px;animation:caret .8s step-end infinite}
+@keyframes caret{50%{border-color:transparent}}
+.hero p{color:#eef0ff;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid #ffffff80;color:#fff;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--sun);color:#14110f;border-color:var(--sun);box-shadow:4px 4px 0 #14110f}
+.btn.pri:hover{box-shadow:6px 6px 0 #14110f}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.loc{margin-top:18px;font-size:14px;color:#c9cdff}
+.trace{background:#0b0d22;color:#e6e8ff;border-radius:16px;box-shadow:8px 8px 0 #0b0d2266,0 24px 48px -24px #00000080;overflow:hidden;transform:rotate(1deg);transition:transform .3s}
+.trace:hover{transform:rotate(0)}
+.trace header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #ffffff1a;font-size:13px;color:#aab0ff}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.trace ol{list-style:none;margin:0;padding:10px 8px 6px}
+.trace li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 10px;border-radius:8px;font-size:13.5px;transition:background .25s,opacity .25s}
+.trace li .d{width:10px;height:10px;border-radius:50%;justify-self:center;background:transparent;border:1.5px solid #8f96d8}
+.trace li .s{color:#8f96d8;font-size:12.5px;white-space:nowrap}
+.trace li.wait{opacity:.4}
+.trace li.run{background:#7d87ff22}.trace li.run .d{border-color:#7d87ff;border-top-color:transparent;animation:spin .7s linear infinite}
+.trace li.done .d{background:#4fd69a;border-color:#4fd69a}
+.trace li.gate{background:#ffb35c22;outline:1px solid #ffb35c66}.trace li.gate .d{background:#ffb35c;border-color:#ffb35c;animation:pulse 1.4s ease-in-out infinite}.trace li.gate .s{color:#ffcf96}
+.trace li.paid{background:#4fd69a22}.trace li.paid .s{color:#8ff0c2}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #ffb35c33}}
+.tctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-top:1px solid #ffffff1a;font-size:12.5px;color:#8f96d8}
+.tbtn{min-height:44px;padding:0 16px;border-radius:99px;border:0;font:600 14px Inter,sans-serif;cursor:pointer;background:#2a2e5c;color:#c9cdff}
+.tbtn.go{background:#ffb35c;color:#1b1207;animation:pulse 1.4s ease-in-out infinite}
+.tbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.trace{transform:none}}
+</style>
+<header class="band hero" id="top">
+<span class="blob b1"></span><span class="blob b2"></span>
+<div class="wrap">
+  <div>
+    <div class="hi"><i></i>Open to applied AI roles · Charlotte, NC</div>
+    <h1>Mohan Krishna Otikunta</h1>
+    <div class="ttl">Software Engineer, Applied AI</div>
+    <div class="rot" aria-live="polite">Building agents that <b id="rot">qualify leads at 2 AM</b></div>
+    <p>Full-stack engineer, self-taught in AI. My favorite problems are the repetitive ones people still do by hand. Lately that has meant a Claude agent that answers families' questions after hours, a LangGraph pipeline that catches invoice mismatches before any money moves, and healthcare agents that pick up where they left off when an API goes down.</p>
+    <div class="cta">
+      <a class="btn pri" href="#work">See my projects</a>
+      <a class="btn" href="mailto:mohankrishnaotikunta@gmail.com">Email me</a>
+      <a class="btn" href="https://github.com/mohankrishnaotikunta" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="trace mono" aria-label="Interactive demo run of the Invoice Ops agent">
+    <header><span class="dots"><i></i><i></i><i></i></span><span>invoice-ops · run #INV-2047</span><span>LangGraph</span></header>
+    <ol id="trace"></ol>
+    <div class="tctl"><span id="tmsg">Demo run. Try approving the payment.</span><button class="tbtn" id="tbtn" type="button">Running…</button></div>
+  </div>
+</div></header>
+
+<style>
+.proof .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:16px}
+.tile{border-radius:18px;padding:22px;border:1.5px solid var(--edge);box-shadow:5px 5px 0 var(--edge);transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--edge)}
+.tile:nth-child(1){background:var(--lilac)}.tile:nth-child(2){background:var(--mint)}.tile:nth-child(3){background:var(--peach)}.tile:nth-child(4){background:var(--lemon)}
+.tile b{display:block;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(40px,4.6vw,54px);line-height:1;font-variant-numeric:tabular-nums}
+.tile span{display:block;margin-top:10px;font-size:14.5px;max-width:26ch}
+.marq{overflow:hidden;background:var(--ink);color:var(--bg);padding:14px 0;white-space:nowrap}
+.marq div{display:inline-flex;gap:34px;padding-right:34px;animation:slide 32s linear infinite;font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:19px}
+.marq div span::after{content:"✦";margin-left:34px;color:var(--hot)}
+@keyframes slide{to{transform:translateX(-100%)}}
+</style>
+<section class="band proof" aria-label="Results"><div class="wrap">
+  <div class="tile"><b data-n="88" data-f="%">88%</b><span>task completion across 300 multimodal healthcare agent workflows</span></div>
+  <div class="tile"><b data-n="93" data-f="%">93%</b><span>document extraction accuracy with evidence-grounded verification</span></div>
+  <div class="tile"><b data-n="35" data-p="−" data-f="%">−35%</b><span>invalid tool calls after adding tool-call validation</span></div>
+  <div class="tile"><b>24/7</b><span>lead engagement from a Claude sales agent in production, including after hours</span></div>
+</div></section>
+<div class="marq" aria-hidden="true"><div id="mq1"></div><div id="mq2"></div></div>
+
+<style>
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:30px}
+.sec-h p{color:var(--mut);margin:0}
+.proj{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:34px 0;border-top:1px solid var(--line)}
+.proj .when{font-size:14px;color:var(--mut);margin:8px 0 14px}
+.proj ul{margin:0;padding-left:1.1em}
+.proj li{margin-bottom:10px;max-width:64ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tags span{font-size:13px;padding:4px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line);transition:transform .15s,background .15s,color .15s;cursor:default}
+.tags span:hover{transform:translateY(-2px) rotate(-2deg);background:var(--blue);color:#fff;border-color:var(--blue)}
+.flow{background:var(--lilac);border:1.5px solid var(--edge);border-radius:18px;padding:20px;box-shadow:5px 5px 0 var(--edge)}
+.proj:nth-of-type(2) .flow{background:var(--mint)}.proj:nth-of-type(3) .flow{background:var(--peach)}.proj:nth-of-type(4) .flow{background:var(--lemon)}
+.flow h4{margin:0 0 14px;font-size:14px;font-weight:600;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;counter-reset:n}
+.steps div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13.5px;line-height:1.35;transition:transform .15s}
+.steps div:hover{transform:scale(1.05)}
+.steps div.h{border-color:var(--wait);background:color-mix(in srgb,var(--wait) 10%,var(--bg))}
+.steps div.r{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--bg))}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:10px;border-radius:99px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.bar b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+@media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.more-p{border-top:1px solid var(--line);padding-top:34px}
+.mph{font-size:22px;margin-bottom:18px}
+.mps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21em),1fr));gap:18px}
+.mp{--c:#5b6cff;display:flex;flex-direction:column;border:1.5px solid color-mix(in srgb,var(--c) 30%,var(--line));border-radius:18px;padding:20px;background:color-mix(in srgb,var(--c) 8%,var(--bg));transition:transform .15s,box-shadow .15s}
+.mp:hover{transform:translateY(-3px);box-shadow:0 16px 34px -16px color-mix(in srgb,var(--c) 70%,transparent)}
+.mp h3{font-size:19px;line-height:1.25}
+.mp .sub{color:var(--c);font-weight:600;font-size:14px;margin:6px 0 12px;filter:brightness(.85)}
+:root[data-theme=dark] .mp .sub{filter:brightness(1.25)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mp .sub{filter:brightness(1.25)}}
+.mp ul{margin:0 0 auto;padding-left:0;list-style:none}
+.mp li{position:relative;padding-left:20px;margin-bottom:8px;font-size:15px}
+.mp li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--c);transform:rotate(45deg)}
+.mp .tags{margin-top:14px}
+.mp .tags span{background:var(--bg);border-color:color-mix(in srgb,var(--c) 28%,var(--line))}
+.mp .tags span:hover{background:var(--c);border-color:var(--c);color:#fff}
+.json{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:13px;line-height:1.5}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.roles div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;line-height:1.35}
+.roles b{display:block;font-size:14px;margin-bottom:3px}
+.roles span{color:var(--mut)}
+.steps div.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.steps div.bad{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 12%,var(--bg))}
+@media(max-width:420px){.roles{grid-template-columns:minmax(0,1fr)}}
+.why{margin:0 0 16px}
+.why summary{list-style:none;cursor:pointer;display:inline-block}
+.why summary::-webkit-details-marker{display:none}
+.wbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:99px;background:var(--hot);color:#fff;font:700 14px "Space Grotesk",sans-serif;box-shadow:0 8px 18px -8px var(--hot);transition:transform .15s}
+.wbtn i{font-style:normal;display:inline-block;transition:transform .2s}
+.why summary:hover .wbtn{transform:translateY(-2px)}
+.why summary:focus-visible .wbtn{outline:2px solid var(--ink);outline-offset:3px}
+.why[open] .wbtn i{transform:rotate(180deg)}
+.why p{margin:12px 0 0;padding:12px 14px;border-radius:14px;font-size:15.5px;background:color-mix(in srgb,var(--hot) 9%,var(--bg));border:1.5px solid color-mix(in srgb,var(--hot) 35%,var(--line))}
+.pb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.side{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:13.5px;line-height:1.4}
+.side b{display:block;font-size:15px;margin-bottom:4px}
+.side span{display:block;color:var(--mut)}
+.arrow{text-align:center;color:var(--mut);font-size:13px;margin:10px 0}
+.factors{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.factors span{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--bg));white-space:nowrap}
+.ctx{text-align:center;font-size:13px;color:var(--mut);margin-top:10px}
+.grp{border-top:1px solid var(--line);padding-top:34px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr));gap:22px;align-items:start}
+.card{border:1.5px solid var(--edge);border-radius:18px;padding:22px;box-shadow:5px 5px 0 var(--edge);transition:transform .15s,box-shadow .15s;background:var(--bg)}
+.card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--edge)}
+.card .ch{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.pill{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.card .sub{color:var(--mut);font-size:15px;margin:6px 0 14px}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin-bottom:8px;font-size:15.5px}
+.pipe{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;margin-bottom:16px;font-size:13px}
+.pipe span{padding:5px 9px;border-radius:6px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.pipe span.k{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--bg))}
+.pipe em{font-style:normal;color:var(--mut)}
+.more{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:600;font-size:15px}
+
+</style>
+<section class="band" id="work"><div class="wrap">
+  <div class="sec-h"><h2>Projects</h2><p>Built with production in mind: state, recovery, evidence and approvals.</p></div>
+
+  <article class="proj">
+    <div>
+      <h3>AI-Powered Invoice Ops</h3>
+      <div class="when">Feb 2026 – Jun 2026 · accounts payable agent</div>
+      <details class="why">
+        <summary><span class="wbtn">Click here to see a fact <i>▾</i></span></summary>
+        <p>My dad runs Toni &amp; Guy Essentials, and keeping up with supplier invoices was the kind of slow, manual work I wanted to take off his plate.</p>
+      </details>
+      <ul>
+        <li>Architected a 9-stage LangGraph pipeline that ingests invoices, extracts fields with an LLM, validates them, detects duplicates and routes exceptions, designed to handle 2,000 invoices a month.</li>
+        <li>Engineered deterministic 3-way matching across purchase orders, goods receipts and vendor invoices, with pgvector RAG over contract clauses so every pricing or payment discrepancy comes with its evidence.</li>
+        <li>Put a human in the loop for payment authorization: persistent checkpoints, audit trails, role-based approvals and idempotent ERP calls, so no invoice is paid twice or without sign-off.</li>
+      </ul>
+      <div class="tags"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>React</span><span>TypeScript</span><span>PostgreSQL</span><span>pgvector</span><span>Docker</span></div>
+    </div>
+    <div class="flow">
+      <h4>Workflow graph</h4>
+      <div class="steps" id="steps"></div>
+      <div class="legend"><span><i style="background:var(--blue)"></i>retrieval-grounded</span><span><i style="background:var(--wait)"></i>human checkpoint</span></div>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div>
+      <h3>Fault-Tolerant AI Agents</h3>
+      <div class="when">Aug 2025 – Jan 2026 · multimodal healthcare agents</div>
+      <ul>
+        <li>Built a multimodal agent framework that works across clinical PDFs, scanned medical records, FHIR resources and external APIs.</li>
+        <li>Added persistent state, checkpointing and adaptive recovery so workflows resume after interruptions or API failures instead of starting over, lifting task completion 30% over a single-agent baseline.</li>
+        <li>Implemented evidence-grounded verification and tool-call validation to cut unsupported outputs.</li>
+        <li>Evaluated five agent architectures under six simulated failure conditions, comparing reliability, latency, retrieval quality and inference cost to pick a recovery-aware design.</li>
+      </ul>
+      <div class="tags"><span>Python</span><span>LangGraph</span><span>LLMs</span><span>FHIR</span><span>FastAPI</span><span>Multimodal AI</span><span>REST APIs</span></div>
+    </div>
+    <div class="flow">
+      <h4>Measured results</h4>
+      <div class="bars" id="bars"></div>
+      <p class="note">Five architectures, six failure conditions, 300 test workflows.</p>
+    </div>
+  </article>
+
+
+  <article class="proj">
+    <div>
+      <h3>AI Document &amp; Contract Analyzer</h3>
+      <div class="when">RAG over uploaded contracts · Spring AI</div>
+      <ul>
+        <li>Built a retrieval-augmented service in Spring Boot and Spring AI that answers questions about uploaded contracts, with every answer grounded in the source text.</li>
+        <li>Parsed, chunked and embedded each document into PostgreSQL with pgvector, so the most relevant clauses are retrieved for each question.</li>
+        <li>Extracted key fields such as parties, dates, payment terms and renewal clauses into structured JSON, with the API documented in Swagger / OpenAPI.</li>
+      </ul>
+      <div class="tags"><span>Java</span><span>Spring Boot</span><span>Spring AI</span><span>PostgreSQL</span><span>pgvector</span><span>Docker</span><span>Swagger / OpenAPI</span></div>
+    </div>
+    <div class="flow">
+      <h4>From PDF to grounded answer</h4>
+      <div class="steps"><div>Upload contract</div><div>Parse &amp; chunk</div><div class="r">Embed in pgvector</div><div>Ask a question</div><div class="r">Retrieve clauses</div><div>Grounded answer</div></div>
+      <pre class="json mono">{
+  "parties": ["…", "…"],
+  "effective_date": "…",
+  "payment_terms": "…",
+  "renewal": "…"
+}</pre>
+      <div class="legend"><span><i style="background:var(--blue)"></i>retrieval step</span><span>Extracted fields come back as JSON</span></div>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div>
+      <h3>Fake Product Delivery Detection System</h3>
+      <div class="when">Tamper-proof package verification · Spring Security</div>
+      <ul>
+        <li>Built a Spring Boot backend that signs each package with a hash-based signature and verifies it on delivery to catch tampering or counterfeit items.</li>
+        <li>Added QR code generation and scanning, so verifying a package takes a single scan.</li>
+        <li>Secured the API with Spring Security and JWT role-based permissions for sellers, delivery agents and customers, with every scan logged as an audit event.</li>
+      </ul>
+      <div class="tags"><span>Java</span><span>Spring Boot</span><span>Spring Security</span><span>JWT</span><span>MongoDB</span><span>React</span><span>JUnit &amp; Mockito</span></div>
+    </div>
+    <div class="flow">
+      <h4>One package, three roles</h4>
+      <div class="roles">
+        <div><b>Seller</b><span>Signs package hash, prints QR</span></div>
+        <div><b>Delivery agent</b><span>Scans QR in transit</span></div>
+        <div><b>Customer</b><span>Scans on arrival</span></div>
+      </div>
+      <div class="arrow">↓ every scan</div>
+      <div class="steps"><div class="r">Verify signature</div><div class="ok">Genuine</div><div class="bad">Tampered</div></div>
+      <div class="ctx">Each scan is written to the audit log</div>
+    </div>
+  </article>
+
+  <div class="more-p">
+    <h3 class="mph">More projects</h3>
+    <div class="mps">
+      <article class="mp" style="--c:#ff5a36">
+        <h3>AI Prompt Injection Detection System</h3>
+        <p class="sub">Security layer for LLM prompts</p>
+        <ul><li>Spring Boot service that flags prompt injection and jailbreak attempts before they reach a large language model.</li><li>Regex-based rules give each prompt a risk score, severity level and category, and the results are served through a REST API.</li><li>JUnit tests cover every detection rule.</li></ul>
+        <div class="tags"><span>Java</span><span>Spring Boot</span><span>Regex</span><span>LLM security</span><span>JUnit 5</span></div>
+      </article>
+      <article class="mp" style="--c:#a855f7">
+        <h3>Smart Shift Scheduler</h3>
+        <p class="sub">Fair weekly schedules, automatically</p>
+        <ul><li>Builds weekly employee schedules from submitted availability, filling the hardest shifts first and enforcing hour limits.</li><li>Transactions and idempotency keys prevent double-booking.</li><li>Managers publish schedules and approve shift swaps from an Angular UI with JWT role-based access.</li></ul>
+        <div class="tags"><span>Java</span><span>Spring Boot</span><span>Spring Security</span><span>Spring Data JPA</span><span>PostgreSQL</span><span>Angular</span><span>Docker</span></div>
+      </article>
+      <article class="mp" style="--c:#f59e0b">
+        <h3>DataGuard</h3>
+        <p class="sub">Automated data-quality checks</p>
+        <ul><li>Ingests structured datasets and uses Java Streams and Collections to find missing values, duplicates, formatting errors and inconsistent records.</li><li>Stores validation results with Spring Data JPA and serves quality reports over REST.</li></ul>
+        <div class="tags"><span>Java</span><span>Spring Boot</span><span>Spring Data JPA</span><span>PostgreSQL</span></div>
+      </article>
+      <article class="mp" style="--c:#22c55e">
+        <h3>Test Automation Framework</h3>
+        <p class="sub">Reusable end-to-end testing</p>
+        <ul><li>Built with Playwright for Java and JUnit 5 using the Page Object Model, plus Karate BDD API tests for fast test-data setup.</li><li>Supports parallel runs, retries for flaky steps, screenshots and traces on failure, and multiple browsers and environments.</li><li>Runs from Jenkins with Maven HTML reports on every push.</li></ul>
+        <div class="tags"><span>Java</span><span>Playwright</span><span>Karate (BDD)</span><span>JUnit 5</span><span>Maven</span><span>Jenkins</span></div>
+      </article>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.xp{background:var(--soft);border-block:1px solid var(--line)}
+.tl{position:relative;display:grid;gap:22px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(#ff5a36,#5b6cff)}
+.job{--c:#5b6cff;position:relative;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px 36px;padding:24px;border-radius:20px;border:1.5px solid color-mix(in srgb,var(--c) 32%,var(--line));background:color-mix(in srgb,var(--c) 8%,var(--bg));transition:transform .15s,box-shadow .15s}
+.job:hover{transform:translateY(-3px);box-shadow:0 16px 34px -16px color-mix(in srgb,var(--c) 70%,transparent)}
+.job::before{content:"";position:absolute;left:-31px;top:30px;width:17px;height:17px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px var(--soft),0 0 0 7px color-mix(in srgb,var(--c) 40%,transparent)}
+.job.now::before{animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 5px var(--soft),0 0 0 7px color-mix(in srgb,var(--c) 50%,transparent)}100%{box-shadow:0 0 0 5px var(--soft),0 0 0 16px transparent}}
+.mono2{width:48px;height:48px;border-radius:14px;background:var(--c);color:#fff;display:grid;place-items:center;font:700 20px "Space Grotesk",sans-serif;margin-bottom:12px}
+.job .meta{font-size:14px;color:var(--mut)}
+.job .meta b{display:block;color:var(--ink);font-size:17px;margin-bottom:8px;line-height:1.3}
+.when2{display:inline-block;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 22%,var(--bg));color:var(--ink);font:600 13px Inter,sans-serif;white-space:nowrap;margin-top:6px}
+.job h3{margin-bottom:12px}
+.job ul{margin:0;padding-left:0;list-style:none}
+.job li{position:relative;padding-left:22px;margin-bottom:9px;max-width:68ch}
+.job li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:9px;border-radius:3px;background:var(--c);transform:rotate(45deg)}
+.job .tags span{border-color:color-mix(in srgb,var(--c) 30%,var(--line));background:var(--bg)}
+.job .tags span:hover{background:var(--c);border-color:var(--c);color:#fff}
+@media(max-width:700px){.job{grid-template-columns:minmax(0,1fr);padding:18px}.tl{padding-left:26px}.tl::before{left:7px}.job::before{left:-26px}}
+</style>
+<section class="band xp" id="experience"><div class="wrap">
+  <div class="sec-h"><h2>Experience</h2></div>
+  <div class="tl">
+  <div class="job now" style="--c:#ff5a36">
+    <div class="meta"><div class="mono2">C</div><b>Clarity Healthcare Management</b>Intern, remote<br><span class="when2">Jun 2026 – Oct 2026</span></div>
+    <div>
+      <h3>Software Engineer, Applied AI</h3>
+      <ul>
+        <li>Built a 24/7 conversational sales agent on the Claude API that qualifies prospective families, answers senior-living questions and guides after-hours visitors toward tours.</li>
+        <li>Replaced manual referral monitoring with a Python pipeline that checks 3–5 partner portals every 15 minutes and syncs qualified leads to Zoho Bigin over REST.</li>
+        <li>Used Claude to extract prospect details, care needs and referral information from unstructured submissions, removing repetitive CRM data entry for the sales team.</li>
+        <li>Deployed 2 AI automation workflows end to end, combining the Claude API, web scraping and Zoho Bigin.</li>
+      </ul>
+      <div class="tags"><span>Claude API</span><span>Python</span><span>Web scraping</span><span>REST APIs</span><span>Zoho Bigin</span></div>
+    </div>
+  </div>
+  <div class="job" style="--c:#5b6cff">
+    <div class="meta"><div class="mono2">A</div><b>Abhartech</b>Full-time, remote<br><span class="when2">Jul 2023 – Jul 2024</span></div>
+    <div>
+      <h3>Full Stack Engineer</h3>
+      <ul>
+        <li>Built and maintained end-to-end features in React, TypeScript and backend REST APIs, turning business requirements into shipped functionality.</li>
+        <li>Designed backend services, endpoints and database operations that kept data consistent between frontend and backend.</li>
+        <li>Debugged issues across frontend, backend and database layers, reducing recurring defects.</li>
+        <li>Scoped requirements with product, reviewed code and supported releases.</li>
+      </ul>
+      <div class="tags"><span>React</span><span>TypeScript</span><span>REST APIs</span><span>Databases</span></div>
+    </div>
+  </div>
+  <div class="job" style="--c:#a855f7">
+    <div class="meta"><div class="mono2">A</div><b>Alcovex Product Studio</b>Intern, hybrid<br><span class="when2">Dec 2022 – May 2023</span></div>
+    <div>
+      <h3>Application Developer, Frontend</h3>
+      <ul>
+        <li>Built the frontend of a mock interviewer product that helps students practice for campus placement interviews.</li>
+        <li>Worked on the student-facing experience, from starting a practice session to working through interview questions.</li>
+      </ul>
+    </div>
+  </div>
+  </div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.box{--c:#5b6cff;border:1.5px solid color-mix(in srgb,var(--c) 30%,var(--line));border-radius:18px;padding:18px;background:color-mix(in srgb,var(--c) 9%,var(--bg));transition:transform .15s,border-color .15s,box-shadow .15s}
+.box:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 14px 30px -14px color-mix(in srgb,var(--c) 70%,transparent)}
+.box .bh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.box h3{font-size:18px}
+.box .ct{font:700 12px "Space Grotesk",sans-serif;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 22%,var(--bg));color:var(--ink);white-space:nowrap}
+.box .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--c);flex:none}
+.box .ic svg{color:#fff!important}
+.box .hl{display:flex;align-items:center;gap:12px}
+.box .tags span{background:var(--bg);font-size:13px;border-color:color-mix(in srgb,var(--c) 25%,var(--line))}
+.box .tags span:hover{background:var(--c);border-color:var(--c);color:#fff}
+.box.ai{background:linear-gradient(135deg,color-mix(in srgb,#5b6cff 16%,var(--bg)),color-mix(in srgb,#ff5a36 10%,var(--bg)))}
+.box.ai p{color:var(--mut);margin:0 0 12px;font-size:15px}
+.box.wide{grid-column:span 2}
+@media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}.box:last-child{grid-column:span 2}}
+@media(max-width:600px){.sk{grid-template-columns:minmax(0,1fr)}.box.ai,.box.wide,.box:last-child{grid-column:auto}}
+.edh{font-size:19px;margin:48px 0 14px}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.edu>div:first-child{grid-column:1/-1;align-items:center}
+.edu>div:first-child>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+@media(max-width:600px){.edu{grid-template-columns:minmax(0,1fr)}}
+.edu>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;border:1.5px solid color-mix(in srgb,#ffe14d 30%,var(--line));border-radius:16px;padding:16px;background:color-mix(in srgb,#ffe14d 7%,var(--bg));transition:transform .15s}
+.edu>div:hover{transform:translateY(-3px)}
+.edu>div:first-child{border-color:color-mix(in srgb,#5b6cff 35%,var(--line));background:color-mix(in srgb,#5b6cff 9%,var(--bg))}
+.edu>div::before{content:"";grid-row:span 2;align-self:start;width:36px;height:36px;border-radius:10px;background:#ffe14d center/20px no-repeat;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314110f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='9' r='6'/%3E%3Cpath d='M8.5 14 7 22l5-3 5 3-1.5-8'/%3E%3C/svg%3E")}
+.edu>div:first-child::before{grid-row:auto;align-self:center;background-color:#a5b0ff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314110f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10 12 5 2 10l10 5 10-5z'/%3E%3Cpath d='M6 12v5c3 2 9 2 12 0v-5'/%3E%3C/svg%3E")}
+.edu b{display:block;font-size:16px;line-height:1.3}
+.edu span{color:var(--mut);font-size:14px}
+.act{margin-top:40px}
+.act h3.ah{font-size:19px;margin-bottom:14px}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.act .row{--c:#0fb5a6;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-content:start;padding:18px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--c) 32%,var(--line));background:color-mix(in srgb,var(--c) 8%,var(--bg));transition:transform .15s,box-shadow .15s}
+.act .row:hover{transform:translateY(-3px);box-shadow:0 16px 34px -16px color-mix(in srgb,var(--c) 70%,transparent)}
+.act .row::before{content:"";grid-row:1;align-self:center;width:40px;height:40px;border-radius:12px;background:var(--c) center/22px no-repeat}
+.act .r1::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z'/%3E%3C/svg%3E")}
+.act .r2::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7-4.5-7-10a5 5 0 0 1 7-4.6A5 5 0 0 1 19 10c0 5.5-7 10-7 10z'/%3E%3C/svg%3E")}
+.act .row>div:first-of-type{grid-column:2;grid-row:1}
+.act b{display:block;font-size:17px}
+.act .row>div span{color:var(--mut);font-size:14px}
+.act .row>p,.act .row>ul{grid-column:1/-1;margin:12px 0 0;font-size:15px}
+.act .row{position:relative;overflow:hidden;isolation:isolate}
+.act .row::after{content:"";position:absolute;right:-30px;bottom:-30px;width:260px;height:200px;background:no-repeat center/contain;opacity:.22;z-index:-1;pointer-events:none;transition:opacity .2s,transform .3s}
+.act .row:hover::after{opacity:.38;transform:rotate(-4deg) scale(1.04)}
+.act .r1::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='200' viewBox='0 0 260 200' fill='none' stroke='%230fb5a6' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M20 40h60l20 20h60M40 100h40l20-20h80M60 160h50l20-20h90M160 60v40M200 80v60'/%3E%3Ccircle cx='160' cy='60' r='5' fill='%230fb5a6'/%3E%3Ccircle cx='200' cy='140' r='5' fill='%230fb5a6'/%3E%3Ccircle cx='180' cy='80' r='5'/%3E%3Ccircle cx='220' cy='140' r='5'/%3E%3Cpath d='M200 20l40 14v22c0 20-16 32-40 40-24-8-40-20-40-40V34z' stroke-width='3'/%3E%3Cpath d='M190 50l8 8 16-16' stroke-width='3'/%3E%3C/svg%3E")}
+.act .r2::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='200' viewBox='0 0 260 200' fill='none' stroke='%23ec4899' stroke-width='2' stroke-linecap='round'%3E%3Crect x='110' y='20' width='130' height='160' rx='14'/%3E%3Cpath d='M110 46h130'/%3E%3Ccircle cx='124' cy='33' r='3' fill='%23ec4899'/%3E%3Ccircle cx='136' cy='33' r='3'/%3E%3Crect x='124' y='60' width='102' height='40' rx='6' fill='%23ec4899' fill-opacity='.25'/%3E%3Cpath d='M124 116h70M124 130h90M124 144h54'/%3E%3Crect x='124' y='156' width='44' height='14' rx='7' fill='%23ec4899' fill-opacity='.4'/%3E%3Cpath d='M60 120l26 50 8-20 20-8z' fill='%23ec4899' fill-opacity='.35'/%3E%3Ccircle cx='60' cy='60' r='16'/%3E%3Cpath d='M30 60h-12M102 60H76'/%3E%3C/svg%3E")}
+.al{padding-left:0;list-style:none}
+.al li{position:relative;padding-left:20px;margin-bottom:8px}
+.al li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--c);transform:rotate(45deg)}
+@media(max-width:700px){.acts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="skills"><div class="wrap">
+  <div class="sec-h"><h2>My toolkit</h2><p>The tools I build with.</p></div>
+  <div class="sk" id="sk"></div>
+  <h3 class="edh">Education & certifications</h3>
+  <div class="edu">
+    <div><div><b>M.S. in Computer Science</b><span>UNC Charlotte · Aug 2024 – May 2026</span></div></div>
+    <div><b>AWS Certified Solutions Architect – Associate</b><span>Amazon Web Services</span></div>
+    <div><b>Google AI Professional Certificate</b><span>AI Essentials</span></div>
+  </div>
+  <div class="act">
+    <h3 class="ah">Activities</h3>
+    <div class="acts">
+    <div class="row r1">
+      <div><b>Workshop Lead, CYSEC Club</b><span>GITAM University · undergraduate</span></div>
+      <ul class="al">
+        <li>Conducted workshops for fellow students on machine learning techniques for cybersecurity.</li>
+        <li>Led the club project &ldquo;Data Trustworthiness for Mobile Crowdsourcing,&rdquo; which looked at how to tell whether crowdsourced mobile data can be trusted.</li>
+      </ul>
+    </div>
+    <div class="row r2" style="--c:#ec4899">
+      <div><b>UI/UX Designer, Grow with Agrow</b><span>GITAM University · undergraduate</span></div>
+      <ul class="al">
+        <li>Shaped the club&rsquo;s website and the user interfaces and user experience for its projects.</li>
+        <li>Created posters and visuals for the club&rsquo;s events and campaigns.</li>
+      </ul>
+    </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.fun{background:#0c0b14;color:#f1efff;position:relative;overflow:hidden}
+.fun::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff06 0 2px,transparent 2px 4px);pointer-events:none}
+.px{font-family:"Press Start 2P",monospace;font-size:11px;letter-spacing:.02em;line-height:1.6}
+.fun .wrap{position:relative}
+.hud{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}
+.hud h2{color:#fff}
+.p1{display:flex;align-items:center;gap:14px;border:2px solid #3b3760;border-radius:14px;padding:10px 14px;background:#16142a}
+.ava{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#ff5a36,#ffe14d);display:grid;place-items:center;color:#14110f;font:700 18px "Space Grotesk",sans-serif}
+.p1 .px{color:#ffe14d}.p1 small{display:block;color:#b8b4e0;font-size:13px}
+.xpbar{height:8px;width:120px;border-radius:99px;background:#2a2748;margin-top:6px;overflow:hidden}.xpbar i{display:block;height:100%;width:78%;background:linear-gradient(90deg,#4fd69a,#ffe14d)}
+.lib{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.games{display:flex;flex-direction:column;gap:6px;border:2px solid #3b3760;border-radius:16px;background:#16142a;padding:10px}
+.game{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:2.2em minmax(0,1fr) auto 1.2em;gap:12px;align-items:center;min-height:48px;padding:8px 14px;border-radius:10px;border:2px solid transparent;transition:background .15s,border-color .15s}
+.game .n{font-family:"Press Start 2P",monospace;font-size:10px;color:#6f6a9e}
+.game b{font:600 16px "Space Grotesk",sans-serif;color:#f1efff}
+.game span.t{font-size:13px;color:#8f8ab8;white-space:nowrap}
+.game .ar{color:#ffe14d;opacity:0;font-size:12px;transition:opacity .15s,transform .15s}
+.game:hover{background:#221f3d}
+.game:focus-visible{border-color:#7d87ff}
+.game.on{background:#2a2650;border-color:#ffe14d}
+.game.on .n{color:#ffe14d}
+.game.on .ar{opacity:1;animation:nudge .8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(3px)}}
+@media(max-width:480px){.game span.t{display:none}}
+.sel{border:2px solid #3b3760;border-radius:16px;background:#16142a;padding:18px;display:flex;flex-direction:column;gap:12px}
+.sel .px{color:#4fd69a}
+.sel h3{color:#fff;font-size:26px}
+.sel .g{color:#b8b4e0}
+.start{margin-top:auto;color:#ffe14d;animation:blink 1.1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.keys{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:#b8b4e0}
+.keys kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;font:700 11px Inter,sans-serif;margin-right:6px;color:#fff}
+.ka{background:#28a745}.kb{background:#e0453a}.kx{background:#3a6be0}
+@media(max-width:760px){.lib{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band fun" id="interests"><div class="wrap">
+  <div class="hud">
+    <div><div class="px" style="color:#ff5a36">Side quest</div><h2 style="margin-top:8px">Off the clock: gaming</h2></div>
+    <div class="p1"><div class="ava">M</div><div><span class="px">Player 1</span><small>Class: Agent builder</small><div class="xpbar"><i></i></div></div></div>
+  </div>
+  <div class="lib">
+    <div class="games" id="games" role="listbox" aria-label="Game library"></div>
+    <div class="sel" aria-live="polite">
+      <span class="px">Now selected</span>
+      <h3 id="gname">GTA V</h3>
+      <div class="g" id="ggen">Open-world action</div>
+      <p style="margin:0;color:#d9d6f5">Big story-driven open worlds are my favorite way to unwind, with some competitive Valorant when I want a challenge.</p>
+      <div class="keys"><span><kbd class="ka">A</kbd>Select</span><span><kbd class="kx">←→</kbd>Browse</span></div>
+      <div class="px start">Press start</div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--hot);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.contact h2{font-size:clamp(30px,4vw,46px)}
+.contact p{color:#fff;margin-top:14px}
+.contact .cta{justify-content:flex-end}
+.foot{padding:18px max(5vw,16px);font-size:13px;color:var(--mut);text-align:center}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}.contact .cta{justify-content:flex-start}}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Have a workflow that should run itself?</h2>
+    <p>I'm looking for applied AI, forward deployed and AI automation engineering roles. Reach me at <span style="white-space:nowrap">mohankrishnaotikunta@gmail.com</span>.</p>
+  </div>
+  <div class="cta">
+    <a class="btn pri" href="mailto:mohankrishnaotikunta@gmail.com">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/mohankrishnaotikunta" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></section>
+<div class="foot">© 2026 Mohan Krishna Otikunta · Charlotte, NC</div>
+
+<script>
+{
+  const T=document.getElementById('trace'),B=document.getElementById('tbtn'),M=document.getElementById('tmsg');
+  const nodes=[['ingest_invoice','parsed PDF'],['extract_fields','LLM · 14 fields'],['validate_schema','valid'],['detect_duplicate','no duplicate'],['three_way_match','price mismatch'],['retrieve_contract','RAG · clause found'],['route_exception','price variance'],['human_approval','awaiting approver'],['post_to_erp','posted · idempotent']];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let k=0,tm=null;
+  const paint=()=>{T.innerHTML=nodes.map(([n,s],i)=>{let c=i<k?'done':i===k?'run':'wait',st=i<k?s:i===k?'running…':'queued';
+    if(i===7&&k===7){c='gate';st=s}if(i===8&&k>8){c='paid'}
+    return `<li class="${c}"><span class="d"></span><span>${String(i+1).padStart(2,'0')}&nbsp;&nbsp;${n}</span><span class="s">${st}</span></li>`}).join('')};
+  const step=()=>{paint();
+    if(k===7){B.textContent='Approve payment';B.className='tbtn go';M.textContent='Paused: a person must sign off.';return}
+    if(k>8){B.textContent='Run again';B.className='tbtn';M.textContent='Paid once, with a full audit trail.';return}
+    k++;tm=setTimeout(step,reduce?0:650)};
+  B.addEventListener('click',()=>{clearTimeout(tm);if(k===7){k=8;B.textContent='Posting…';B.className='tbtn';M.textContent='Approved by the AP manager.';tm=setTimeout(()=>{k=9;step()},reduce?0:700)}else if(k>8){k=0;B.textContent='Running…';M.textContent='Demo run. Try approving the payment.';step()}});
+  step();
+
+  const R=document.getElementById('rot'),phr=['qualify leads at 2 AM','match invoices to purchase orders','recover from API failures','cite their evidence','know when to ask a human','read scanned medical records'];
+  let pi=0;
+  if(!reduce){const type=(t,n=0)=>{R.textContent=t.slice(0,n);if(n<t.length)setTimeout(()=>type(t,n+1),45);else setTimeout(()=>erase(t,t.length),1800)};
+    const erase=(t,n)=>{R.textContent=t.slice(0,n);if(n>0)setTimeout(()=>erase(t,n-1),22);else{pi=(pi+1)%phr.length;type(phr[pi])}};
+    setTimeout(()=>erase(phr[0],phr[0].length),2200)}
+
+  if(!reduce)document.querySelectorAll('[data-n]').forEach(b=>{const n=+b.dataset.n,p=b.dataset.p||'',f=b.dataset.f||'';let t0=null;
+    const tick=ts=>{t0??=ts;const v=Math.min(1,(ts-t0)/1200),e=1-(1-v)**3;b.textContent=p+Math.round(n*e)+f;if(v<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)});
+
+  const games=[['GTA V','Open-world action'],['God of War','Action adventure'],['Valorant','Tactical shooter'],['Detroit: Become Human','Story-driven choices'],['Ghost of Tsushima','Open-world samurai'],['Cyberpunk 2077','Open-world RPG'],["Marvel's Spider-Man",'Action adventure']];
+  const GL=document.getElementById('games'),GN=document.getElementById('gname'),GG=document.getElementById('ggen');
+  GL.innerHTML=games.map(([g,t],i)=>`<button class="game${i?'':' on'}" type="button" role="option" aria-selected="${!i}" data-i="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><b>${g}</b><span class="t">${t}</span><span class="ar">◀</span></button>`).join('');
+  const pick=i=>{GL.querySelectorAll('.game').forEach((e,k)=>{e.classList.toggle('on',k===i);e.setAttribute('aria-selected',k===i)});GN.textContent=games[i][0];GG.textContent=games[i][1]};
+  GL.addEventListener('click',e=>{const g=e.target.closest('.game');if(g)pick(+g.dataset.i)});
+  GL.addEventListener('mouseover',e=>{const g=e.target.closest('.game');if(g)pick(+g.dataset.i)});
+  GL.addEventListener('keydown',e=>{const c=document.activeElement.closest?.('.game');if(!c)return;let i=+c.dataset.i;
+    if(e.key==='ArrowRight'||e.key==='ArrowDown')i=(i+1)%games.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')i=(i+games.length-1)%games.length;else return;
+    e.preventDefault();pick(i);GL.children[i].focus()});
+
+  const mq=['LangGraph','Claude API','MCP','RAG','pgvector','FastAPI','React','TypeScript','Python','Docker','Kubernetes','AWS','Terraform','PostgreSQL','Convex','Human-in-the-loop'].map(x=>`<span>${x}</span>`).join('');
+  document.getElementById('mq1').innerHTML=mq;document.getElementById('mq2').innerHTML=mq;
+
+  const steps=['Ingest','LLM extract','Validate','Duplicate check','3-way match','Contract RAG','Route exception','Human approval','ERP post'];
+  document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="${i===5?'r':i===7?'h':''}">${s}</div>`).join('');
+
+  const bars=[['Task completion',88],['Document extraction accuracy',93],['Recovery success',80]];
+  document.getElementById('bars').innerHTML=bars.map(([l,v])=>`<div class="bar"><div>${l}<div class="t"><i style="width:${v}%"></i></div></div><b>${v}%</b></div>`).join('')
+    +`<div class="bar"><div>Task completion vs. baseline</div><b>+30%</b></div><div class="bar"><div>Invalid tool calls</div><b>−35%</b></div>`;
+
+  const sk=[
+    ['AI & agents',['Claude API','Claude Code','MCP','LangGraph','LangChain','RAG (hybrid retrieval, reranking)','Tool calling','pgvector','XGBoost','MLflow'],1],
+    ['Languages',['Python','TypeScript','JavaScript','Java','Go','SQL','C++17','C','HTML5','CSS3']],
+    ['Backend & APIs',['FastAPI','Flask','Spring Boot','Node.js','REST APIs','Webhooks','Serverless','JWT','OIDC','Kafka']],
+    ['Cloud & DevOps',['AWS (EC2, EKS, RDS, Secrets Manager, IAM)','Azure','Terraform','AWS CDK','Docker','Kubernetes','Helm','GitHub Actions','CI/CD','Prometheus','Linux','Vercel']],
+    ['Data',['PostgreSQL','MySQL','MongoDB','Redis','SQLite','Elasticsearch','OpenSearch','Pandas','Tableau','Power BI']],
+    ['Frontend',['React','Next.js','Tailwind CSS','State management']],
+    ['Testing',['pytest','JUnit','GoogleTest','Postman','Valgrind']]
+  ];
+  const svgI=[
+   '<path d="M6 9h12v9H6zM12 5v4M9 13h.01M15 13h.01" />',
+   '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+   '<path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3"/>',
+   '<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/>',
+   '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+   '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/>',
+   '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>'];
+  const hues=['#5b6cff','#ff5a36','#a855f7','#0fb5a6','#f59e0b','#ec4899','#22c55e'];
+  const ic=i=>`<span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#14110f">${svgI[i]}</svg></span>`;
+  document.getElementById('sk').innerHTML=sk.map(([h,t,a],i)=>`<div class="box ${a?'ai':'c'+i}${h==='Cloud & DevOps'?' wide':''}" style="--c:${hues[i]}"><div class="bh"><div class="hl">${ic(i)}<h3>${h}</h3></div><span class="ct">${t.length} tools</span></div>${a?'<p>The core of what I build: agents that plan, call tools, retrieve evidence and hand off to humans.</p>':''}<div class="tags">${t.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+}
+</script>
+</body>
+</html>
